@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: aegis-mcp-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    preDeployCommand: python -m alembic upgrade head
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aegis-mcp-db
+          property: connectionString
+      - key: APP_ENV
+        value: production
+      - key: ALLOW_DEMO_MODE
+        value: "true"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_API_KEY
+        value: ""
+      - key: MCP_TRANSPORT
+        value: stdio
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://aegis-mcp.vercel.app
+      - key: SCHEDULER_ENABLED
+        value: "true"
+      - key: SCHEDULER_POLL_SECONDS
+        value: "30"
+      - key: PYTHONPATH
+        value: /opt/render/project/src
+
+databases:
+  - name: aegis-mcp-db
+    plan: free
+    databaseName: aegismcp
+    user: aegis

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "aegis-mcp-frontend",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "env": {
+    "NEXT_PUBLIC_API_URL": "https://aegis-mcp-backend.onrender.com"
+  }
+}
